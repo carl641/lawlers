@@ -1,0 +1,56 @@
+# LawLers Barbecue: server rules (Apache, LiteSpeed). Keep redirects in step with _redirects.
+ErrorDocument 404 /404.html
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# one canonical host, always https
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^www\.lawlersbarbecue\.com$ [NC]
+RewriteCond %{HTTP_HOST} lawlersbarbecue\.com$ [NC]
+RewriteRule ^ https://www.lawlersbarbecue.com%{REQUEST_URI} [R=301,L]
+# retired URLs
+RewriteRule ^online-ordering/?$ /order-online/ [R=301,L,NE]
+RewriteRule ^locations/?$ /location/ [R=301,L,NE]
+RewriteRule ^piggy-packs/?$ /menu/#piggy-packs [R=301,L,NE]
+RewriteRule ^about/?$ /story/ [R=301,L,NE]
+RewriteRule ^mobile-app/?$ /app/ [R=301,L,NE]
+RewriteRule ^menu-3/?$ /menu/ [R=301,L,NE]
+RewriteRule ^catering-3/?$ /catering/ [R=301,L,NE]
+RewriteRule ^christmas-smoked-ham-huntsville/?$ /christmas-ham-by-the-pound-huntsville/ [R=301,L,NE]
+RewriteRule ^hughes-rd-madison-al-bbq/?$ /hughes-rd-madison-al/ [R=301,L,NE]
+RewriteRule ^county-line-madison-al/?$ /county-line-madison-al-bbq/ [R=301,L,NE]
+RewriteRule ^discover-the-best-madison-al-lawlers-barbecue-and-why-its-the-ultimate-madison-al-bbq-spot/?$ /discover-the-best-bbq-in-madison-al-lawlers-barbecue-and-why-its-the-ultimate-bbq-spot/ [R=301,L,NE]
+RewriteRule ^decaturs-hidden-smokehouses-a-locals-guide-to-bbq-joints-you-havent-tried-yet/?$ /the-decatur-bbq-guide-local-smokehouses-tradition-and-where-to-eat-on-beltline-rd/ [R=301,L,NE]
+RewriteRule ^category/uncategorized/page/2/?$ /category/uncategorized/ [R=301,L,NE]
+RewriteRule ^author/lawlersbbq/?$ /category/uncategorized/ [R=301,L,NE]
+RewriteRule ^author/mattmelo/?$ /category/uncategorized/ [R=301,L,NE]
+RewriteRule ^blog/?$ /category/uncategorized/ [R=301,L,NE]
+RewriteRule ^sample-page/?$ / [R=301,L,NE]
+RewriteRule ^tbuilder-layout/location-layout/?$ /location/ [R=301,L,NE]
+RewriteRule ^tbuilder-layout-part/220/?$ /order-online/ [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2025/11/LawLers-Main-Menu-Combined-File_compressed-1\.pdf/?$ /wp-content/uploads/2026/09/LawLers-BBQ-new-menu-2026.pdf [R=301,L,NE]
+RewriteRule ^wp-content/uploads/2023/07/July-2023-LawLers-Menu\.pdf/?$ /wp-content/uploads/2026/09/LawLers-BBQ-new-menu-2026.pdf [R=301,L,NE]
+# old WordPress search and feed URLs
+RewriteCond %{QUERY_STRING} (^|&)s= [NC]
+RewriteRule ^$ /? [R=301,L]
+RewriteRule ^(.*/)?feed/?$ / [R=301,L]
+# add the trailing slash WordPress used
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !/$
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/html "access plus 10 minutes"
+ExpiresByType text/css "access plus 10 minutes"
+ExpiresByType application/javascript "access plus 10 minutes"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType video/mp4 "access plus 1 year"
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml text/xml
+</IfModule>
